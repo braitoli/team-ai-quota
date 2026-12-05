@@ -43,6 +43,7 @@ Where the CLI looks for the URL and key, first match wins:
 | `taq waste` | Closed weekly periods per account: average used and unused. |
 | `taq health` | Is the server reachable. |
 | `taq login <link>` | Save the dashboard link (URL + key). |
+| `taq logout` | Remove the saved URL and access key; safe to run when already logged out. |
 | `taq config` | Show the saved URL; the key is only shown as "set". |
 
 Options: `--provider claude|agy|codex|gemini|copilot|cursor` (default `claude`), `--priority-mode 7d_first|5h_first|monthly_first` (best only), `--json` for the raw server response, `--url`, `--key`.

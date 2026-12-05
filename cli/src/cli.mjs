@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { get, ApiError } from "./api.mjs";
-import { resolveConfig, parseDashboardLink, saveConfig, configPath } from "./config.mjs";
+import { resolveConfig, parseDashboardLink, saveConfig, configPath, clearConfig } from "./config.mjs";
 import { fmtStatus, fmtBest, fmtMachines, fmtWaste } from "./format.mjs";
 
 const HELP = `taq - Team AI Quota command line
@@ -14,6 +14,7 @@ Commands:
   waste       weekly quota used and left unused, per account
   health      is the Worker reachable
   login       save the dashboard link (URL + access key) once: taq login "https://host/?key=..."
+  logout      remove the saved URL and access key (idempotent)
   config      show the saved Worker URL and key (key is never printed)
 
 Options:
@@ -62,6 +63,11 @@ export async function main(argv, env = process.env, out = process.stdout, err = 
 
   if (cmd === "config") return configCmd(flags, env, print);
   if (cmd === "login") return loginCmd(parsed.rest, flags, print, err);
+  if (cmd === "logout") {
+    const removed = clearConfig(env.HOME || env.USERPROFILE || undefined);
+    print(removed ? `removed saved taq credentials from ${removed}` : "no saved taq credentials to remove");
+    return 0;
+  }
 
   const cfg = resolveConfig(flags, env);
   const provider = flags.provider || "claude";

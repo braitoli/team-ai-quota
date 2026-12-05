@@ -5,7 +5,7 @@ import { main, parseArgs } from "../src/cli.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { baseUrl, resolveConfig, parseDashboardLink, saveConfig, configPath } from "../src/config.mjs";
+import { baseUrl, resolveConfig, parseDashboardLink, saveConfig, configPath, clearConfig } from "../src/config.mjs";
 import { table } from "../src/format.mjs";
 
 const SNAP = {
@@ -126,4 +126,20 @@ test("login rejects a link without a key and never prints the key", async () => 
   assert.equal(bad.code, 2);
   const cfg = await run(["config"], { TAQ_URL: "http://x", TAQ_KEY: "supersecretvalue" });
   assert.ok(!cfg.out.includes("supersecretvalue"));
+});
+
+test("logout removes the saved config and succeeds when it is already absent", async () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), "taq-logout-"));
+  const file = saveConfig({ url: "https://w.example.workers.dev", key: "secret" }, home);
+
+  const removed = await run(["logout"], { HOME: home });
+  assert.equal(removed.code, 0);
+  assert.match(removed.out, /removed saved taq credentials/);
+  assert.equal(fs.existsSync(file), false);
+  assert.equal(clearConfig(home), null);
+
+  const absent = await run(["logout"], { HOME: home });
+  assert.equal(absent.code, 0);
+  assert.match(absent.out, /no saved taq credentials to remove/);
+  assert.equal(absent.err, "");
 });
