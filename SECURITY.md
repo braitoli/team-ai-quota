@@ -4,18 +4,19 @@
 
 We provide security updates and patches for the current major release:
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 3.x     | :white_check_mark: |
-| < 3.0   | :x:                |
+| Component / Version | Supported          |
+| ------------------- | ------------------ |
+| Server `3.x` (`v1.x` releases) | :white_check_mark: |
+| CLI `team-ai-quota` `1.x`      | :white_check_mark: |
+| Server `< 3.0`                 | :x:                |
 
 ## Reporting a Vulnerability
 
-We take the security of **AI Quota Monitor** seriously. If you discover a security vulnerability, please do **NOT** open a public GitHub issue.
+We take the security of **Team AI Quota** seriously. If you discover a security vulnerability, please do **NOT** open a public GitHub issue.
 
 Instead, please report it responsibly through one of the following channels:
-1. **GitHub Security Advisory**: Open a private advisory under the repository's "Security" -> "Advisories" tab (recommended).
-2. **Email**: Contact our maintainers at `security@example.com` with:
+1. **GitHub Security Advisory**: Open a private advisory under the repository's [Security -> Advisories](https://github.com/braitoli/team-ai-quota/security/advisories/new) tab (recommended).
+2. **Email**: Contact our maintainers at `dev@braitoli.com` with:
    - A detailed description of the vulnerability.
    - Steps to reproduce or proof-of-concept (PoC) code.
    - The potential impact and affected components.
@@ -25,7 +26,7 @@ You will receive an initial response within 48 hours acknowledging receipt of yo
 
 ## Security Architecture & Best Practices
 
-AI Quota Monitor is designed with security and zero-trust isolation in mind:
+Team AI Quota is designed with security and zero-trust isolation in mind:
 
 ### 1. Zero Credential Extraction
 - **No Token Inspection**: The client daemons (`client/report_quota.py`, `client/report_codex.py`, `client/report_agy.py`) never read, inspect, store, or transmit OAuth tokens, OS keychains, or session files.
