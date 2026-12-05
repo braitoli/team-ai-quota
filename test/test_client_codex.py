@@ -1,4 +1,5 @@
 """Unit tests for client/report_codex.py. Run: python3 -m unittest discover -s test -p "test_client*.py" """
+import gc
 import importlib.util
 import json
 import os
@@ -10,6 +11,7 @@ import tempfile
 import textwrap
 import time
 import unittest
+import warnings
 from datetime import datetime, timezone
 from unittest import mock
 
@@ -199,6 +201,33 @@ class AppServerTests(unittest.TestCase):
     def test_broken_binary_is_codex_failed(self):
         _, _, failure = self.fetch("broken")
         self.assertEqual(failure[0], "codex_failed")
+
+    def test_app_server_pipes_are_closed_when_fetch_returns(self):
+        # An unclosed stdout pipe warns "unclosed file" when the Popen is collected.
+        opened = []
+        real_popen = subprocess.Popen
+
+        def tracking(*args, **kwargs):
+            proc = real_popen(*args, **kwargs)
+            opened.append(proc)
+            return proc
+
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always", ResourceWarning)
+            with mock.patch.object(rc.subprocess, "Popen", side_effect=tracking):
+                email, _, failure = self.fetch("ok")
+            self.assertIsNone(failure)
+            self.assertEqual(email, "dev@example.com")
+            self.assertEqual(len(opened), 1)
+            proc = opened.pop()
+            self.assertTrue(proc.stdin.closed, "stdin")
+            self.assertTrue(proc.stdout.closed, "stdout")
+            if proc.stderr is not None:
+                self.assertTrue(proc.stderr.closed, "stderr")
+            del proc
+            gc.collect()
+        leaked = [str(w.message) for w in caught if issubclass(w.category, ResourceWarning)]
+        self.assertEqual(leaked, [])
 
 
 class RunOnceTests(unittest.TestCase):

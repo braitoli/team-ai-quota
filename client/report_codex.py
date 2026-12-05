@@ -167,7 +167,7 @@ class _Timeout(Exception):
 
 def fetch_codex_state(codex_bin):
     """-> (email, rate_limits_result, failure). failure is (kind, message, token_state) or None; email is None when
-    it could not be read. Runs `codex app-server`, which is always killed before returning."""
+    it could not be read. Runs `codex app-server`, which is always killed before returning, and closes its pipes."""
     extend_path(codex_bin)
     try:
         proc = subprocess.Popen([codex_bin, "app-server"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -185,7 +185,8 @@ def fetch_codex_state(codex_bin):
         except Exception:
             pass
         lines.put(None)
-    threading.Thread(target=pump, daemon=True).start()
+    reader = threading.Thread(target=pump, daemon=True)
+    reader.start()
     deadline = time.monotonic() + CODEX_TIMEOUT_SEC
 
     def send(obj):
@@ -251,6 +252,9 @@ def fetch_codex_state(codex_bin):
         detail = f": {last_text[0]}" if last_text[0] else ""
         return None, None, ("codex_failed", f"codex app-server exited (exit {code}) before answering{detail}", None)
     finally:
+        # Close stdin so a server waiting for the next request can exit, then kill in case it is hung.
+        # stdout (stderr too, when it is a separate pipe) has to be closed as well: the reader thread
+        # only reads it, and an unclosed pipe warns "unclosed file" when the Popen is collected.
         for closer in (proc.stdin.close, proc.kill):
             try:
                 closer()
@@ -260,6 +264,17 @@ def fetch_codex_state(codex_bin):
             proc.wait(timeout=5)
         except Exception:
             pass
+        try:
+            reader.join(timeout=5)
+        except Exception:
+            pass
+        for stream in (proc.stdout, proc.stderr):
+            if stream is None:
+                continue
+            try:
+                stream.close()
+            except Exception:
+                pass
 
 
 # ---------------------------------------------------------------------------
