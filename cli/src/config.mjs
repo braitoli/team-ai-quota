@@ -52,3 +52,15 @@ export function saveConfig(patch, home = os.homedir()) {
   fs.chmodSync(file, 0o600);
   return file;
 }
+
+/** Remove the saved config; return its path when a file was removed, or null when it was already absent. */
+export function clearConfig(home = os.homedir()) {
+  const file = configPath(home);
+  try {
+    fs.unlinkSync(file);
+    return file;
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
+}
