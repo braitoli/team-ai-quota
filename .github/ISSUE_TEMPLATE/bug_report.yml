@@ -19,6 +19,7 @@ body:
         - "Client Daemon - Python (Claude Code)"
         - "Client Daemon - Python (Agy / Gemini)"
         - "Client Daemon - Python (Codex)"
+        - "CLI (taq / team-ai-quota)"
         - "Docker Container / Compose"
         - "Web Dashboard & Visualizer"
         - "Routing & Load Balancer Algorithm"
@@ -42,7 +43,7 @@ body:
       description: How can maintainers reproduce the issue?
       placeholder: |
         1. Run `docker compose up -d`
-        2. Set up client daemon with `python3 client/monitor.py --daemon`
+        2. Set up client daemon with `python3 client/ai_quota.py report --url ... --key ...`
         3. Trigger command `...`
         4. See error
     validations:

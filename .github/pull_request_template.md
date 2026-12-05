@@ -21,10 +21,17 @@ Please delete options that are not relevant.
 - [ ] **Strict Zero-Fallback Policy**: Errors are surfaced transparently (no silent mock data fallback or swallowed exceptions).
 - [ ] **Backward Compatibility**: Maintains compatibility with existing client reporters and server configurations.
 - [ ] **Test Coverage**:
-  - [ ] Node.js unit & integration tests pass (`node --test test/*.test.js`)
+  - [ ] Node.js server & CLI unit tests pass (`node --test test/*.test.js cli/test/*.test.mjs`)
   - [ ] Python client tests pass (`npm run test:client`)
-  - [ ] All 180+ tests pass cleanly (`npm test`)
+  - [ ] Full test suite passes cleanly (`npm test`)
 - [ ] **Docker & Self-Hosted Verification**: Standalone SQLite / Docker container builds and passes smoke checks (`/health`, `/api/status`, `/api/route`).
+
+## AI Assistance Disclosure
+
+Per our [AI-Assisted Contributions Policy](CONTRIBUTING.md#ai-assisted-contributions-policy):
+
+- [ ] This PR was written without AI coding tools.
+- [ ] This PR used AI assistance (tool(s): `...`), and I have reviewed, understood, and tested every line.
 
 ## Testing Instructions
 

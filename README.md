@@ -1,9 +1,9 @@
 # Team AI Quota
 
 [![CI](https://github.com/braitoli/team-ai-quota/actions/workflows/ci.yml/badge.svg)](https://github.com/braitoli/team-ai-quota/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/team-ai-quota?logo=npm)](https://www.npmjs.com/package/team-ai-quota)
 [![Docker Image](https://img.shields.io/badge/docker-ghcr.io%2Fbraitoli%2Fteam--ai--quota-blue?logo=docker)](https://github.com/braitoli/team-ai-quota/pkgs/container/team-ai-quota)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/braitoli/team-ai-quota/releases/tag/v1.0.0)
 
 > 🇻🇳 [Đọc bằng tiếng Việt](README.vi.md) · 🎬 **[Live demo (sample data)](https://braitoli.github.io/team-ai-quota/)**
 
@@ -421,6 +421,16 @@ docker rm -f test-quota
 # Run local development server
 npm run dev
 ```
+
+---
+
+## Contributing & Community
+
+Contributions are welcome! Look for issues labeled [`good first issue`](https://github.com/braitoli/team-ai-quota/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) to get started.
+
+- [Contributing Guide & AI-Assistance Policy](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security Policy](SECURITY.md)
 
 ---
 

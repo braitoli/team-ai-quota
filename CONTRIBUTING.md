@@ -1,12 +1,12 @@
-# Contributing to AI Quota Monitor
+# Contributing to Team AI Quota
 
-Thank you for your interest in contributing to **AI Quota Monitor**! We welcome bug fixes, documentation improvements, new CLI coding agent adapters, and language translations.
+Thank you for your interest in contributing to **Team AI Quota**! We welcome bug fixes, CLI enhancements, documentation improvements, new CLI coding agent adapters, and language translations.
 
 ---
 
 ## Code of Conduct
 
-Please be respectful, constructive, and collaborative in all issues, discussions, and pull requests.
+This project adheres to the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code. Please report unacceptable behavior to `dev@braitoli.com`.
 
 ---
 
@@ -21,8 +21,8 @@ Please be respectful, constructive, and collaborative in all issues, discussions
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/example-org/ai-quota-monitor.git
-   cd ai-quota-monitor
+   git clone https://github.com/braitoli/team-ai-quota.git
+   cd team-ai-quota
    ```
 
 2. **Configure local environment variables**:
@@ -58,11 +58,14 @@ Please be respectful, constructive, and collaborative in all issues, discussions
 All changes must pass the full test suite before submission:
 
 ```bash
-# Run both Node.js unit tests and Python client daemon tests
+# Run Node.js server, CLI, and Python client daemon tests
 npm test
 
-# Run only Node.js server and unit tests
-node --test test/*.test.js
+# Run only Node.js server and CLI unit tests
+node --test test/*.test.js cli/test/*.test.mjs
+
+# Run only CLI tests
+npm --prefix cli test
 
 # Run only Python client daemon unit tests
 npm run test:client
@@ -108,3 +111,16 @@ All user-facing strings in the dashboard must use the i18n dictionary system in 
    git push origin feature/my-new-feature
    ```
 5. Open a Pull Request against the `main` branch. Provide a concise summary of the problem solved, testing steps verified, and any screenshots for UI adjustments.
+
+---
+
+## AI-Assisted Contributions Policy
+
+We welcome thoughtful contributions created with the assistance of AI coding tools (such as Claude Code, Codex, Cursor, Gemini CLI, or GitHub Copilot), provided contributors follow these rules:
+
+1. **Disclosure**: Indicate in the Pull Request template whether AI tools were used to generate or draft code, tests, or documentation.
+2. **Human Ownership & Understanding**: You are responsible for every line in your PR. Do not submit code you have not read, understood, and verified locally.
+3. **Quality & Verification**: All AI-assisted changes must pass `npm test`, adhere to the **Zero-Fallback Policy** and **Backward Compatibility** rules above, and avoid introducing speculative abstractions or unnecessary dependencies.
+4. **License & Originality**: Ensure any generated or adapted code is compatible with this repository's [MIT License](LICENSE) and does not copy proprietary or incompatible third-party code.
+
+Low-effort, unreviewed, or drive-by AI-generated PRs that do not address a real issue or fail basic verification may be closed without review.
