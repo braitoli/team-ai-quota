@@ -1,6 +1,6 @@
 {
   "name": "team-ai-quota",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": false,
   "description": "CLI for Team AI Quota: which AI coding account to use now, quota status, machines and weekly waste, straight from your team's Worker.",
   "type": "module",
