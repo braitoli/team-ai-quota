@@ -1010,7 +1010,8 @@ class CodexCompanionTests(MonitorDirCase):
 
     def test_missing_script_is_downloaded_with_the_verified_update_path_then_run(self):
         def fake_update(path, **kw):
-            self.assertIn("codex-0.0", open(path).read())  # the harmless placeholder stands in until the swap
+            with open(path) as f:
+                self.assertIn("codex-0.0", f.read())  # the harmless placeholder stands in until the swap
             with open(path, "w") as f:
                 f.write('CODEX_CLIENT_VERSION = "codex-1.0"\n')
             return "updated_from_codex-0.0", True
