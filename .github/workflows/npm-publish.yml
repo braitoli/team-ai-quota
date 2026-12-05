@@ -30,11 +30,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Set up Node.js 22
+      - name: Set up Node.js 24
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: 22
-          registry-url: "https://registry.npmjs.org"
+          node-version: 24
 
       - name: Run CLI tests
         working-directory: cli
@@ -53,14 +52,10 @@ jobs:
         with:
           subject-path: ${{ steps.pack.outputs.tarball }}
 
-      - name: Publish to npm (CI/CD only, with provenance)
+      - name: Publish to npm (CI/CD only, with OIDC provenance)
         working-directory: cli
-        env:
-          NPM_TOKEN_SECRET: ${{ secrets.NPM_TOKEN }}
         run: |
-          if [ -n "$NPM_TOKEN_SECRET" ]; then
-            export NODE_AUTH_TOKEN="$NPM_TOKEN_SECRET"
-          fi
+          node -v && npm -v
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
             npm publish --dry-run --access public
           else

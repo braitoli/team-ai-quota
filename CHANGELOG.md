@@ -7,10 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-05
+
 ### Added
 
 - `taq` command line (npm package `team-ai-quota`, folder `cli/`): `login`, `best`, `status`, `machines`, `waste`, `health`. Read-only, no dependencies; the key is saved once in `~/.config/team-ai-quota/config.json`.
 - Agent skill `skills/team-ai-quota` (install with `npx skills add braitoli/team-ai-quota`) so AI agents can query the team quota.
+- Automated npm Trusted Publishing (OIDC + provenance) workflow on GitHub Releases and OpenSSF Scorecard / CodeQL hardening.
 
 ### Changed
 
@@ -34,5 +37,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Deployment guide: Cloudflare Workers, Docker Compose, VPS/systemd, Kubernetes
 - GitHub Actions CI/CD: Node.js + Python + Docker smoke test on every push
 
-[Unreleased]: https://github.com/braitoli/team-ai-quota/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/braitoli/team-ai-quota/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/braitoli/team-ai-quota/releases/tag/v1.0.1
 [1.0.0]: https://github.com/braitoli/team-ai-quota/releases/tag/v1.0.0
