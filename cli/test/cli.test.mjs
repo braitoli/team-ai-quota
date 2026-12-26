@@ -108,6 +108,60 @@ test("unknown command and no command", async () => {
   assert.equal((await run(["--help"])).code, 0);
 });
 
+test("best and status accept each of the six supported providers", async () => {
+  const ids = ["claude", "agy", "codex", "gemini", "copilot", "cursor"];
+  const { s, calls, url } = await server((p) => [200, p.startsWith("/route") ? ROUTE : SNAP]);
+  const env = { TAQ_URL: url, TAQ_KEY: "secret" };
+  try {
+    for (const id of ids) {
+      assert.equal((await run(["best", "--provider", id, "--json"], env)).code, 0, id);
+      assert.equal((await run(["status", "--provider", id, "--json"], env)).code, 0, id);
+    }
+  } finally { s.close(); }
+  for (const id of ids) {
+    assert.ok(calls.some((c) => c.url.startsWith("/route?") && c.url.includes(`provider=${id}`)), id);
+    assert.ok(calls.some((c) => c.url.startsWith("/status?") && c.url.includes(`provider=${id}`)), id);
+  }
+});
+
+test("omitting --provider still sends claude", async () => {
+  const { s, calls, url } = await server(() => [200, ROUTE]);
+  assert.equal((await run(["best", "--json"], { TAQ_URL: url, TAQ_KEY: "secret" })).code, 0);
+  s.close();
+  assert.ok(calls[0].url.includes("provider=claude"));
+});
+
+test("an unknown --provider exits 2 before any request, for every provider command", async () => {
+  const { s, calls, url } = await server(() => [200, SNAP]);
+  const env = { TAQ_URL: url, TAQ_KEY: "secret" };
+  try {
+    for (const cmd of ["best", "status", "machines", "waste"]) {
+      const r = await run([cmd, "--provider", "claud"], env);
+      assert.equal(r.code, 2, cmd);
+      assert.equal(r.out, "", cmd);
+      assert.match(r.err, /^taq: unknown provider "claud"\. Use one of: claude, agy, codex, gemini, copilot, cursor\n$/, cmd);
+    }
+  } finally { s.close(); }
+  assert.equal(calls.length, 0);
+});
+
+test("an explicit empty --provider= is rejected, not replaced by the default", async () => {
+  const { s, calls, url } = await server(() => [200, SNAP]);
+  const r = await run(["status", "--provider="], { TAQ_URL: url, TAQ_KEY: "secret" }).finally(() => s.close());
+  assert.equal(r.code, 2);
+  assert.match(r.err, /unknown provider ""/);
+  assert.equal(calls.length, 0);
+  assert.equal((await run(["best", "--provider"])).code, 2);
+});
+
+test("provider is not checked for commands that do not use it, or for help", async () => {
+  const { s, calls, url } = await server(() => [200, { ok: true }]);
+  const r = await run(["health", "--provider", "nope"], { TAQ_URL: url, TAQ_KEY: "secret" }).finally(() => s.close());
+  assert.equal(r.code, 0);
+  assert.equal(calls[0].url, "/health");
+  assert.equal((await run(["best", "--provider", "nope", "--help"])).code, 0);
+});
+
 test("dashboard link -> url + key, saved with 0600 and read back", () => {
   assert.deepEqual(parseDashboardLink("https://w.example.workers.dev/?key=abc123&provider=claude"), { url: "https://w.example.workers.dev", key: "abc123" });
   assert.equal(parseDashboardLink("https://w.example.workers.dev/"), null);
