@@ -3,6 +3,9 @@ import { get, ApiError } from "./api.mjs";
 import { resolveConfig, parseDashboardLink, saveConfig, configPath } from "./config.mjs";
 import { fmtStatus, fmtBest, fmtMachines, fmtWaste } from "./format.mjs";
 
+const PROVIDER_IDS = ["claude", "agy", "codex", "gemini", "copilot", "cursor"];
+const PROVIDER_COMMANDS = new Set(["best", "status", "machines", "waste"]);
+
 const HELP = `taq - Team AI Quota command line
 
 Usage: taq <command> [options]
@@ -59,6 +62,11 @@ export async function main(argv, env = process.env, out = process.stdout, err = 
   const { flags, cmd } = parsed;
   if (flags.version) { print(version()); return 0; }
   if (flags.help || !cmd || cmd === "help") { print(HELP); return cmd || flags.help ? 0 : 2; }
+
+  if (PROVIDER_COMMANDS.has(cmd) && flags.provider !== undefined && !PROVIDER_IDS.includes(flags.provider)) {
+    err.write(`taq: unknown provider "${flags.provider}". Use one of: ${PROVIDER_IDS.join(", ")}\n`);
+    return 2;
+  }
 
   if (cmd === "config") return configCmd(flags, env, print);
   if (cmd === "login") return loginCmd(parsed.rest, flags, print, err);
